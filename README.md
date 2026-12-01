@@ -40,7 +40,7 @@ Awesome-Chinese-Stable-Diffusion
 
 ### 1.1 模型汇总
 
-> 基模信息核查：2026 年 10 月 10 日；新增模型及变体补充核查：2026 年 11 月 15 日。本轮新增与补录见 [近期基模进展](#15-近期基模进展)。参数量需区分生成主干、条件编码器、总参数与激活参数；分辨率需结合条目区分原生训练能力与接口输出规格。`-` 表示此处未列明，不代表不支持。公开权重的许可范围以各模型条目为准。
+> 基模信息核查：2026 年 10 月 10 日；近期增量核查：2026 年 12 月 1 日（重点覆盖 11 月 16 日以来的发布）。本轮新增与补录见 [近期基模进展](#15-近期基模进展)及[复核记录](docs/model-review-2026-12-01.md)。参数量需区分生成主干、条件编码器、总参数与激活参数；分辨率需结合条目区分原生训练能力与接口输出规格。`-` 表示此处未列明，不代表不支持。公开权重的许可范围以各模型条目为准。
 
 | 模型 | 参数量 | 架构 | 文本编码器 | 最大分辨率 | 中文文字渲染 |
 |------|--------|------|-----------|-----------|-------------|
@@ -71,6 +71,7 @@ Awesome-Chinese-Stable-Diffusion
 | FLUX.2 | 32B 主干（另用 24B TE） | DiT | Mistral-Small-3.2-24B | 2048 | - |
 | GLM-Image | 16B（9B AR + 7B DiT） | AR + DiT | GLM-4-9B | 2K | 支持 |
 | SenseNova-U1.5 | 理解 / 生成分支各 8.2B | Native unified MoT (NEO-unify) | 无外置编码器 | 原生 4K | 支持 |
+| SenseNova-U1.6 | 8B-MoT 型号（非全模型总参数） | 沿用 NEO-unify MoT；原生自修正 | 无外置编码器 | 多分辨率分桶，上限本轮未单列核实 | 支持 |
 | InternLumina-U2 | 16.9B（约 1.4B active） | Multi-codebook dLLM MoE | LLaDA2.0-mini | 1024 | - |
 | Qwen-Image-Edit-2511 | 20B | MMDiT | Qwen2.5-VL-7B | - | 支持 |
 | Qwen-Image-Layered | - | - | - | 640 / 1024 分桶 | - |
@@ -99,7 +100,9 @@ Awesome-Chinese-Stable-Diffusion
 | FLUX 3 Image | 未公开 | 统一多模态模型（完整结构未公开） | 未公开 | - | 多语言，中文待专项验证 |
 | MOSS-Image-Base / SFT | 5B 主干（另用 9B 编码器） | 42 层单流 DiT + FLUX.2 VAE | Qwen3.5-9B | 2K（外推；推荐 1M～2M 像素） | 支持 |
 | Ming-Image-0.1-Design | 6B 主干（另含条件模块） | MLLM + DiT | BailingMM2（见权重配置） | 2K 分桶 | 文字密集设计，中文待专项验证 |
+| Ming-Image-0.2-Design | 6B DiT（另含条件模块） | MLLM + DiT；RGBA 输出 | BailingMM2（见权重配置） | 2K 分桶 | 文字渲染增强，中文待专项验证 |
 | Ming-Image-0.1-Design-Layer | 6B 主干（另含条件模块） | MLLM + DiT（多层 RGBA） | BailingMM2（见权重配置） | 512 / 1024 工作分桶 | -（图层分解） |
+| Ming-Image-0.2-Design-Layer（权重待核实） | 6B DiT（官方文档标称） | 多层 RGBA；角色部件 / 框选分层 | - | 文档示例 512 / 1024 工作分桶 | -（图层分解） |
 | FLUX 3 Image Klein / Base | 5.6B 主干（另用 4B 编码器） | DiT；蒸馏版采用 flow-map 采样 | Qwen3-VL-4B-Instruct | 4K | 中文待专项验证 |
 | Iris-3B / Turbo | 3B 主干（另用 4B 编码器） | Pixel-space DiT，无 VAE | Qwen3-VL-4B-Instruct | 约 1M 像素（默认 1024²） | 中文待专项验证 |
 | LLaDA-Image / Turbo | 6B（官方标称） | 扩散骨干 + DiT | LLaDA2 | 官方示例 1024²（上限未列明） | 支持 |
@@ -117,6 +120,11 @@ Awesome-Chinese-Stable-Diffusion
 | OmniGen2 | - | 文本/图像双解码路径 | Qwen2.5-VL | - | 中文文字待专项验证 |
 | Ming-UniVision-16B-A3B | 16B / 3B 激活（型号标称） | 自回归 MoE + MingTok 连续视觉表示 | 模型内置 | 混合分辨率，生成上限未列明 | 中文文字待专项验证 |
 | Lumina-DiMOO | - | 统一离散扩散 | 模型内置 | 支持多分辨率，上限未列明 | 中文文字待专项验证 |
+| Nemotron-Labs-Image-30B-A3B | 30B / 3B 激活（型号标称） | 自回归 MoE + 离散视觉 tokenizer | 模型内置 | 推荐约 1MP；支持其他 16 对齐尺寸 | 中文文字待专项验证 |
+| Nitro-P | - | E-MMDiT + 轻量 U-Net；像素空间扩散 | Qwen3-1.7B | 已发布 512² / 1024² 检查点 | 中文文字待专项验证 |
+| Kling Image 4.0 | 未公开 | 未公开 | 未公开 | 官方发布称原生 8K | 支持简体、繁体中文 |
+| Ideogram 4.6 | 未公开 | 未公开 | 未公开 | 最高 4K；Very low 最高 2K | 中文待专项验证 |
+| MAI Image 2.7 | 20B 非嵌入参数 | 扩散生成；flow matching 目标 | 未公开；另有提示词扩写模型 | 总像素 ≤ 4,194,304 | 中文待专项验证 |
 
 ### 1.2 开源模型
 
@@ -340,6 +348,14 @@ Awesome-Chinese-Stable-Diffusion
 
     **量化权重**：官方公告收录了社区于 2026 年 9 月 1 日发布的 [U1.5 正式版 Q8 GGUF](https://huggingface.co/realrebelai/SenseNova-U1.5-8B_GGUFs/blob/main/SenseNova-U1.5-8B-MoT-Q8_0.gguf)（文件约 21.2 GB），由社区独立维护。另有面向 U1.5 Preview 的量化版本，使用时应匹配对应基础模型；文件大小不等于运行显存需求。
 
+* **SenseNova-U1.6**：
+
+  * 地址：https://github.com/OpenSenseNova/SenseNova-U1 ![](https://img.shields.io/github/stars/OpenSenseNova/SenseNova-U1.svg) | [官方发布](https://sensetime.com/cn/news/sensenova-u1-6-open-source-20261124-1152) | [版本说明](https://github.com/OpenSenseNova/SenseNova-U1/blob/main/docs/u1.6_model.md) | [权重](https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT)
+
+  * 简介：商汤于 **2026 年 11 月 24 日**发布的统一理解、生成与编辑模型主版本升级，沿用 U1.5 的 NEO-unify 8B-MoT 架构，保留无独立视觉编码器、无 VAE 的生成路径。新增原生图像自修正：同一模型先生成信息图，再对照提示词给出评语并修正错字、乱码或编号；自修正训练重点为信息图。后训练扩展按内容类型划分的多专家、多奖励反馈，并通过 multi-expert on-policy distillation 整合能力。完整 BF16 权重已确认包含 8 个分片，模型卡标注 Apache-2.0；型号中的 8B 不代表整套双分支模型总参数。
+
+    **部署与评测边界**：官方另提供[匹配 U1.6 的 4 步 / 8 步 LoRA](https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT-LoRAs)、Native BF16/FP8/INT8 与 GGUF 转换，均归入本版本，不作为新基模。自修正增加生成与审阅开销，需与单次生成分别评测；中文官方发布中的美学和自修正增益对应 **Lite 服务**，不能直接当作开放权重或少步适配器的复现成绩。中文改字、非编辑区域保持及多轮退化仍需专项测试。
+
 * **InternLumina-U2**：
 
   * 地址：https://github.com/InternLM/InternLumina-U2 ![](https://img.shields.io/github/stars/InternLM/InternLumina-U2.svg) | [项目页](https://internlm.github.io/InternLumina-U2/) | [权重](https://huggingface.co/internlm/InternLumina-U2)
@@ -451,6 +467,14 @@ Awesome-Chinese-Stable-Diffusion
 
   * 简介：inclusionAI 开放的 6B 视觉设计生成模型，面向 UI、信息图、海报和文字密集版式，支持透明背景 RGBA 输出，采用 MIT 许可证。权重包另含 MLLM、connector 等条件模块，6B 不代表全流水线总参数；MLLM 配置为 BailingMM2，扩散主干为 30 层 DiT。默认 12 步、CFG=1，推荐 2K 级分桶，也支持 1K；官方提供结构化提示词改写与 vLLM-Omni 部署说明。公开模型卡未单列中文文字准确率，需结合中文海报和长文本样例进一步验证。
 
+* **Ming-Image-0.2-Design**：
+
+  * 地址：https://github.com/inclusionAI/Ming-Image ![](https://img.shields.io/github/stars/inclusionAI/Ming-Image.svg) | [模型卡与权重](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design)
+
+  * 简介：inclusionAI 于 **2026 年 11 月 25 日**上线权重的视觉设计生成新版本，改善复杂构图、光照与文字渲染，面向电商主图、UI 草稿、海报及空间设计，并支持透明 RGBA 输出。DiT 主干标称 6B，MLLM、connector 等条件模块另计；沿用 Ming-Image 推理代码，采用 MIT 许可证。默认 12 步、CFG=1、BF16、2048×2048，另支持 1K / 2K 级宽高比分桶；任意请求尺寸可能经过最终缩放，不能据接口尺寸推断原生分辨率。官方验证配置为单张 80 GiB CUDA GPU，不代表最低显存要求。中文密集小字和精确排版仍待专项验证，通用偏好榜排名不等于中文文字准确率。
+
+    **分层版本**：Design 是生成模型，图层分解使用独立的 Design-Layer 检查点；新版 **0.2-Design-Layer** 已出现官方说明，但本轮未确认可公开下载的权重，见[待开放模型](#14-论文与待开放模型)。
+
 * **Ming-Image-0.1-Design-Layer**：
 
   * 地址：https://github.com/inclusionAI/Ming-Image ![](https://img.shields.io/github/stars/inclusionAI/Ming-Image.svg) | [权重](https://huggingface.co/inclusionAI/Ming-Image-0.1-Design-Layer)
@@ -524,6 +548,22 @@ Awesome-Chinese-Stable-Diffusion
   * 地址：https://github.com/Alpha-VLLM/Lumina-DiMOO ![](https://img.shields.io/github/stars/Alpha-VLLM/Lumina-DiMOO.svg) | [权重](https://huggingface.co/Alpha-VLLM/Lumina-DiMOO) | [论文](https://arxiv.org/abs/2510.06308)
 
   * 简介：补录采用统一离散扩散路线的多模态研究模型，采用 Apache-2.0，支持视觉理解、文生图、图像编辑、主体驱动生成与修复。模型卡在速度比较中采用图像生成 64 步、理解任务文本块长 256 与 128 个采样步骤；图像的全局解码与文本分块生成不能用同一种“步数”直接比较。该模型与 InternLumina-U2 为不同发布，中文文字准确性需专项评测。
+
+* **Nemotron-Labs-Image-30B-A3B**：
+
+  * 地址：[官方模型卡与权重](https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B) | [技术报告](https://arxiv.org/abs/2611.31358)
+
+  * 简介：NVIDIA 的自回归文生图研究模型，配套 VisualCreation 报告于 **2026 年 11 月 23 日**提交。使用 MoE 语言模型生成离散视觉 tokens，再经随附的图像 tokenizer/decoder 重建像素；训练包含渐进中期训练与 GRPO。官方型号标称 30B / 3B 激活，模型根目录已确认 32 个权重分片及独立图像 tokenizer。推荐约 1MP 的多宽高比输出；其他尺寸须为 16 的倍数，并满足视觉 token 与上下文预算。官方示例使用 vLLM 和四张 H100 80GB，该配置不是最低硬件要求，也不是 Diffusers 流水线。
+
+    **范围与许可**：当前图像检查点负责栅格生图；VisualCreation 的规划、候选筛选、HTML/SVG/PPT 等结构化产物还依赖额外组件，VisionCode 权重仍在发布计划中，系统级成绩不能全部归给独立图像模型。模型卡标明 **仅限非商业研究与评估**；中文文字、图像编辑及透明分层不由其通用生图能力直接推断。
+
+* **AMD Nitro-P**：
+
+  * 地址：[训练与推理代码](https://github.com/AMD-AGI/Nitro-E/tree/main/Nitro-P) | [官方技术说明](https://rocm.blogs.amd.com/artificial-intelligence/nitro-p/README.html) | [权重](https://huggingface.co/amd/Nitro-P)
+
+  * 简介：AMD 于 **2026 年 11 月 20 日**介绍、11 月 23 日在代码仓库公告开放的像素空间文生图模型，作为高效生成研究路线补充。采用 E-MMDiT 进行 patch 级语义建模、轻量 U-Net 进行像素重建，使用 Qwen3-1.7B 文本特征，取消推理流水线中的 VAE 解码。已确认开放 512×512、1024×1024 的常规及一步蒸馏共四个检查点；官方代码示例分别为 25 步 / CFG=4 与 1 步 / guidance=0，并提供训练代码。代码 README 标注 MIT，HF 权重仓库尚无模型卡及独立许可说明，使用权重前需进一步核对适用许可。
+
+    **能力边界**：官方吞吐为单 MI300X、batch=32 下的测量，不等于单请求时延或 NVIDIA GPU 实测。该模型适合研究无 VAE 与少步生成；本轮未确认中文文字专项能力、图像编辑或 4K 检查点，不能直接作为中文改字模型推荐。
 
 ### 1.3 闭源模型
 
@@ -638,6 +678,24 @@ Awesome-Chinese-Stable-Diffusion
     
     正是基于 Composer 框架，通义万相才能让我们体验到相似图生成和风格迁移这两种图生图功能。一边用图像理解模型将图像拆解为不同元素，一边用扩散模型将这些元素重新组合成新图像，双管齐下，图生图水到渠成。其中对于相似图生成，保持图像语义内容不变，仅仅改变图像中的局部细节，就能生成相似图片。过程中既可以较好地保持原图主体一致性，还提升了生成图的多样性和质量。对于风格迁移，一方面保留原图的基本形态、结构，另一方面将目标风格图片的风格、色彩、笔触等个性化信息，最终实现风格迁移。
 
+* **快手可灵 Kling Image 4.0**：
+
+  * 地址：https://klingai.com | [官方发布稿（Media OutReach 分发）](https://www.streetinsider.com/Media%2BOutReach/Kling%2BAI%2BLaunches%2BKling%2BImage%2B4.0%2Bwith%2BPhotographic%2BRealism%2Band%2BNative%2B8K%2BGeneration/27361919.html)
+
+  * 简介：快手于 **2026 年 11 月 17 日**发布的图像生成模型。官方发布稿称支持原生 8K、单图最多 2,000 字符、包含简体与繁体中文的七种语言文字，以及文字内容和字体样式编辑；可从一条提示规划最多 10 张风格、主体一致的组图，并生成电商长图与网页视觉稿。上述分辨率、字数和能力为发布方口径，本仓库未复测；公开稿未披露完整架构、参数量或可下载权重。平台中的图文分层编辑不等同于已开放多层 RGBA 模型或可导出 PSD。
+
+* **Ideogram 4.6**：
+
+  * 地址：[官方模型页](https://ideogram.ai/models/4.6/) | [API 文档](https://developer.ideogram.ai/v2/api-reference/images/generate/ideogram-4-6)
+
+  * 简介：Ideogram 于 **2026 年 11 月 19 日**发布的图像生成与精确编辑模型，提供 Generate 与 Precise Edit 接口，支持多轮修改、最多五张生成参考图及可选 mask 局部编辑。最高输出 4K，Very low 质量档最高 2K；Precise Edit 保持源图尺寸，不能将不同接口和质量档的规格混用。适合对标文字/产品编辑与非编辑区域保持；本轮未确认 4.6 的公开权重、参数架构或中文专项指标，官网其他型号的开放状态不能套用到 4.6。
+
+* **MAI Image 2.7 / Flash**：
+
+  * 地址：[微软官方模型卡](https://microsoft.ai/pdf/MAI-Image-2.7-Model-Card.pdf)
+
+  * 简介：微软模型卡记录 **MAI Image 2.7 于 2026 年 11 月 17 日发布**，采用扩散生成架构与 flow-matching 目标，列出 20B 非嵌入参数、32K tokens 上下文，支持文生图、文字修改、对象移除/替换、修补与连续编辑中的布局保持。输出总像素不超过 4,194,304，单边可超过 2048，只要总面积满足限制；不能将其写成两边均受 2048 限制。提示词增强还依赖额外模型。Flash 为优化版本，但不据同一文档自动推断其独立参数或时延；当前按托管服务收录，中文文字需另测。
+
 * **快手可灵 Kling Image 3.0**：
 
   * 地址：https://klingai.com
@@ -663,6 +721,14 @@ Awesome-Chinese-Stable-Diffusion
     **Seedream 5.5**（**2026 年 11 月 9 日**）：强化多轮编辑的非编辑区域保持、原生 RGBA 透明/半透明素材生成，以及写实材质与中英文密集小字渲染。官方展示连续 100 轮编辑，并报告文字严重/轻微错误率为 0.4% / 1.7%；这些均为项目方的演示与评测口径，不等同于任意输入下的像素保持保证或中文 OCR 准确率。公开发布页未披露完整架构、参数量和最大输出规格；博客称 **5.5 Pro 将后续推出**，不能把 5.5 Pro 记为已发布。
 
 ### 1.4 论文与待开放模型
+
+* **Ming-Image-0.2-Design-Layer（公开权重待核实）**：
+
+  * 地址：[官方代码与说明](https://github.com/inclusionAI/Ming-Image) | [2026-12-01 文档更新](https://github.com/inclusionAI/Ming-Image/commit/859376435bb8215184ee83cdb861ae61a65c3e71)
+
+  * 简介：官方于 **2026 年 12 月 1 日**在仓库加入新版分层模型说明和案例，标称 6B DiT，支持按规划拆分设计图、角色的头发/面部/服饰/肢体等语义部件，以及直接使用归一化 `0–999` 的 `xyxy` 框指定分层对象；框选模式不要求提示词改写。文档示例采用 512 / 1024 工作分桶、12 步、CFG=2，输出指定数量的 RGBA 图层及一张额外合成图，CLI 跳过合成图保存各层。
+
+    **截至本轮核查**：官方 README 已给出 HF / ModelScope 链接，但 HF 公开模型 API 返回 401、ModelScope 文件 API 返回 404，未能验证权重载荷，因此保留在本节。访问失败不证明模型永不开放，也不能将已公开的 0.2-Design 生成权重当作 0.2 分层权重。后续需确认实际分片后再调整分类。
 
 * **Swift-Image**：
 
@@ -690,11 +756,11 @@ Awesome-Chinese-Stable-Diffusion
 
 ### 1.5 近期基模进展
 
-> 更新日期：2026 年 11 月 15 日（本轮补充原生高分辨率生成与编辑、少步蒸馏和低成本研究模型）。本节根据官方发布、模型卡与技术报告梳理技术路线；趋势判断为归纳分析，不作为跨模型性能排名。
+> 更新日期：2026 年 12 月 1 日（本轮补充原生自修正、设计与分层升级、自回归生图、一步像素生成及闭源编辑模型）。本节根据官方发布、模型卡与技术报告梳理技术路线；趋势判断为归纳分析，不作为跨模型性能排名。
 
-本轮增量：11 月 11 日官宣的 [MiniMax-H3-Image](https://www.minimax.io/blog/minimax-h3-image) 将约 16MP 生成、多参考图编辑与 6 步采样结合；[BluePixel-Turbo](https://huggingface.co/openvivo/BluePixel-Turbo) 于 11 月 3 日更新 4 步原生 4K 编辑检查点；[P-JiT 21K](https://www.linum.ai/field-notes/pjit-21k) 于 11 月 4 日公开低成本像素空间模型。另补录 Krea 2（6 月发布），并补充 MOSS 的低显存部署及 VINS 高分辨率编辑资源。核查日期与模型发布日期分别标注，补录不代表本月首发。
+本轮增量：优先跟踪 **[SenseNova-U1.6](https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT)**（11 月 24 日发布）的统一生成/编辑与原生自修正，以及 **[Ming-Image-0.2-Design](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design)**（11 月 25 日权重上线）的文字密集设计与 RGBA 输出。**Ming-Image-0.2-Design-Layer** 在 12 月 1 日新增官方说明，但公开权重仍待核实，单列待开放状态。另补入 NVIDIA Nemotron-Labs-Image 自回归路线、AMD Nitro-P 像素空间一步生成，以及 Kling Image 4.0、Ideogram 4.6、MAI Image 2.7 三项闭源对标。日期、文件核验、许可和评测边界见[本轮复核记录](docs/model-review-2026-12-01.md)。
 
-复核补充：新增 **Images 2.6（11 月 4 日）与 Seedream 5.5（11 月 9 日）**，更正 InternLumina-U2 的 NVIDIA 权重、训练代码和论文开放状态，以及 16.9B / 1.4B 激活参数口径；补齐 Fibo 2.0、FLUX.2 Klein、LongCat 编辑分支与较早发布的统一生成/编辑模型，以及 Qwen 的 Pro 服务、PE 提示词模型和 Qwen-Image-Bench。按团队检查的范围、未证实事项及来源见 [本轮复核记录](docs/model-review-2026-11-15.md)。
+上轮记录：11 月 15 日已补入 MiniMax-H3-Image、BluePixel-Turbo、P-JiT 21K、Images 2.6、Seedream 5.5 等，并更正 InternLumina-U2 的开放状态、补齐既有模型族与评测资源；详见[11 月复核记录](docs/model-review-2026-11-15.md)。核查日、发布日期和仓库创建/修改日分别记录，补录不代表当月首发。官方主版本升级不一定更换架构；专项微调、LoRA 和量化版本仍归入其基础模型，不独立计为新基模。
 
 近期基模的升级集中在理解与生成结合、生图与编辑统一，以及高质量生成的计算效率。文字准确性、复杂布局、参考主体保持和多轮编辑一致性，成为越来越重要的能力指标。
 
@@ -703,13 +769,17 @@ Awesome-Chinese-Stable-Diffusion
 | 生图、编辑与理解的统一 | [Qwen-Image-2.1](https://huggingface.co/Qwen/Qwen-Image-2.1)统一生成与编辑；[SenseNova-U1.5](https://arxiv.org/abs/2609.11929)通过共享注意力连接理解与生成分支 | 统一任务、联合训练和统一视觉表示是不同层次；共享注意力也不代表全部参数共享 |
 | 多种生成路线并行 | [Qwen-Image-2.0](https://arxiv.org/abs/2605.10730)采用条件编码器、VAE 与 MMDiT；[GLM-Image](https://github.com/zai-org/GLM-Image)采用 9B AR 与 7B 扩散解码器；SenseNova-U1.5 在像素空间训练 | DiT 是骨干架构、flow matching 是训练目标、AR 是序列生成方式，可以组合；VAE-free 仍可包含可学习的 patch 编解码接口 |
 | 多目标后训练与能力整合 | Qwen-Image-2.0 使用多维奖励与 GRPO；SenseNova-U1.5 先训练任务专家，再沿学生自身生成轨迹蒸馏 | 审美、文字、编辑成功率与内容保持需要分别衡量，联合优化与专家蒸馏是两类值得比较的方案 |
+| 原生自修正与反馈整合 | [SenseNova-U1.6](https://github.com/OpenSenseNova/SenseNova-U1/blob/main/docs/u1.6_model.md)扩展多专家多奖励训练，并在信息图生成后审阅与修正文字 | 固定总调用与时延预算比较单次生成和自修正；Lite 服务、开放权重、4/8 步适配器的结果分别记录 |
+| 自回归图像与可编辑结构结合 | [Nemotron-Labs-VisualCreation](https://arxiv.org/abs/2611.31358)以视觉 tokens 生成栅格内容，并在系统中结合代码与渲染检查 | 独立图像生成器、规划/筛选流程与结构化代码模型分别核验；系统成绩不等于单模型能力，中文文字另测 |
 | 紧凑主干、少步推理与缓存 | [Qwen-Image-2.1-Turbo](https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo)采用 8 步与前缀 KV cache；[Iris-3B Turbo](https://github.com/speridlabs/iris-3b#iris-3b-turbo)提供像素空间全参数蒸馏 | 参数量、去噪步数、条件长度共同影响成本；少步版本与缓存机制的收益需结合完整流水线测量 |
-| 透明素材与结构化设计内容 | Qwen-Image-2.1 与 [Ming-Image Design](https://huggingface.co/inclusionAI/Ming-Image-0.1-Design)支持 RGBA；[Ming-Image Design-Layer](https://huggingface.co/inclusionAI/Ming-Image-0.1-Design-Layer)按规划生成指定数量的透明图层 | 透明背景生成与多图层分解需要分别评测；分层还需衡量透明度、遮挡补全和重组一致性 |
+| 透明素材与结构化设计内容 | Qwen-Image-2.1 与 [Ming-Image-0.2-Design](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design)支持 RGBA；已开放的 [Ming-Image-0.1-Design-Layer](https://huggingface.co/inclusionAI/Ming-Image-0.1-Design-Layer)按规划分层，0.2 分层文档新增角色部件与框选案例但权重待核实 | 透明生成与多层分解分别评测；分层需衡量透明度、遮挡补全和重组一致性，不能将新文档等同于已开放权重 |
 | 多轮编辑与素材复用 | [Seedream 5.5](https://seed.bytedance.com/en/seedream5_5)强化连续编辑、原生 RGBA 和小字；[Images 2.6](https://openai.com/news/rss.xml)公告更精确编辑、GIF 与新的 API 控制 | 静态图像、透明素材和动画是不同输出能力；多轮评测需固定编辑序列并累计测量色偏、细节损失及非编辑区域变化 |
+| 高分辨率精确编辑对标 | [Ideogram 4.6](https://ideogram.ai/models/4.6/)提供 4K 与可选 mask 编辑；[MAI Image 2.7](https://microsoft.ai/pdf/MAI-Image-2.7-Model-Card.pdf)强调文字更新与布局保持；Kling Image 4.0 官方发布称原生 8K 与中英文字编辑 | 分别核对质量档、像素面积与编辑接口限制；平台分层能力不能直接当作可下载的分层模型 |
 | 显式布局控制 | [MOSS-Image](https://github.com/OpenMOSS/MOSS-Image)使用 JSON layout；[FLUX 3 Image Klein](https://github.com/black-forest-labs/flux-3-image-klein)支持边界框控制及多参考图编辑 | 应分别测量文字内容、位置和大小；两者坐标格式不同，边界框布局引导也不等同于硬掩码约束 |
 | 原生高分辨率与少步生成结合 | [MiniMax-H3-Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image)推荐约 16MP、6 步生成与多参考图编辑；[BluePixel-Turbo](https://huggingface.co/openvivo/BluePixel-Turbo)以 DCAE-F64 与 SATP 实现 4 步原生 4K 编辑 | 区分原生生成、级联超分与接口缩放；同时报告像素面积、条件编码器成本、非编辑区域保持及完整流水线时延 |
 | 基础权重与推理权重分工 | [Krea 2](https://github.com/krea-ai/krea-2)分别开放 Raw 与 8 步 Turbo；[MOSS-Image](https://github.com/OpenMOSS/MOSS-Image)提供 Base 与 SFT | 在同一模型族内区分继续训练与直接推理用途；比较时应固定检查点、采样器和 CFG 设置 |
 | 紧凑像素空间模型的训练效率 | [P-JiT 21K](https://huggingface.co/Linum-AI/pjit-21k)以约 2B 主干探索低成本训练，公开研究权重 | 训练成本要结合数据处理量与能力覆盖解读；模型明确缺少文字生成能力，不能据一般画质推断中文排版效果 |
+| 像素重建与一步蒸馏 | [Nitro-P](https://github.com/AMD-AGI/Nitro-E/tree/main/Nitro-P)以 E-MMDiT + U-Net 替代独立 VAE，开放 512/1024 常规及一步检查点 | 吞吐、单请求时延和端到端成本分别测量；无 VAE 与一步采样本身不能证明中文文字或高分辨率编辑能力 |
 | 图像、视频与音频联合建模 | [FLUX 3](https://bfl.ai/blog/flux-3)联合训练图像、视频、音频；[MiniMax H3](https://www.minimax.io/blog/minimax-h3)将跨模态参考与编辑纳入预训练 | 联合训练是值得跟踪的基模方向，对静态图像能力的具体收益仍需消融与同条件评测 |
 
 评测建议：记录精确模型版本、分辨率、采样步数，以及是否启用提示词改写、搜索或额外思考；分别报告文字准确率、空间关系、非编辑区域保持、多轮编辑退化、时延和显存。高分辨率编辑可参考 VINS-4KEval，并明确与 BluePixel 使用的 VINS-4KEval++ 区分，不能混用测试集版本或把完整方法的分数归给中间检查点。闭源服务的系统能力应结合其工具与推理预算解读，不能仅凭演示结果推断底层架构或训练方法。
